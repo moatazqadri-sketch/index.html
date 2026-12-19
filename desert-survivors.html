@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الناجون في الصحراء</title>
+<meta name="claude:search" content="لعبة تعليمية بالعربية يبني فيها اللاعب حيواناً يعيش في صحراء السعودية باختيار أجزاء جسمه، مثل الجمل. تشبه لعبة اختيارات مع نتيجة بقاء وشرح لكل اختيار. مناسبة لدرس التكيف في العلوم.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#e6f0f2;--card:#ffffff;--ink:#16303a;--muted:#4d6670;--sun:#c96f00;--good:#1f7a5c;--bad:#b3392f;--line:#b9cfd6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14213d;--card:#1d2f52;--ink:#f3f6fa;--muted:#b4c2d8;--sun:#ffb347;--good:#5fd3a6;--bad:#ff8a80;--line:#3a507d}}
+:root[data-theme="dark"]{--bg:#14213d;--card:#1d2f52;--ink:#f3f6fa;--muted:#b4c2d8;--sun:#ffb347;--good:#5fd3a6;--bad:#ff8a80;--line:#3a507d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:30px;font-weight:800;margin:0 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.meter{height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.animal{font-size:56px;text-align:center;margin:6px 0}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--sun)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{font:inherit;font-weight:700;background:var(--sun);color:#1a1200;border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+input{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;margin:6px 0 14px}
+.pick{border-bottom:1px solid var(--line);padding:10px 0}
+.pick:last-child{border:0}
+.tag{font-weight:700}
+.g{color:var(--good)}.o{color:var(--sun)}.b{color:var(--bad)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var STEPS=[
+{t:"القدمان",q:"الرمل ناعم وحار. أي قدمين تختار؟",o:[
+["🦶 قدمان عريضتان بوسادة سميكة",2,"تتوزع عليها وزن الجسم فلا تغوص في الرمل، مثل أقدام الجمل."],
+["🦌 حوافر رفيعة صغيرة",0,"ترتفع قليلاً لكنها تغوص في الرمل الناعم ويصعب المشي."],
+["🦆 أقدام بغشاء للسباحة",0,"الغشاء يفيد في الماء، والصحراء جافة."]]},
+{t:"تخزين الطاقة",q:"الطعام والماء قليلان. كيف يخزّن جسمك الطاقة؟",o:[
+["🐪 سنام يخزن الدهن",2,"الدهن في مكان واحد يعطي طاقة عند قلة الأكل، ويبقى باقي الجسم أخف حرارة."],
+["🐡 جسم منتفخ بالماء",0,"الماء يتبخر ويصعب حمله، والحيوان يصير ثقيلاً."],
+["🧈 طبقة دهن سميكة حول الجسم كله",1,"تخزّن طاقة لكنها تحبس الحرارة وتجعل الجو أحر عليه."]]},
+{t:"العينان والأنف",q:"الرياح تحمل الغبار والرمل. كيف تحمي وجهك؟",o:[
+["👁️ رموش طويلة ومنخران يُغلقان",2,"الرموش تمنع الرمل من العين، وإغلاق المنخرين يمنع الغبار."],
+["👀 عينان كبيرتان مكشوفتان",0,"الرمل يدخل فيهما ويؤذيهما."],
+["🙈 أغطي وجهي بيدي دائماً",1,"يحميك أحياناً لكنك لن تستطيع المشي أو الأكل."]]},
+{t:"الجلد والفراء",q:"الشمس قوية. أي غطاء لجسمك؟",o:[
+["🟡 فراء خفيف بلون الرمل",2,"اللون الفاتح يعكس الشمس، والفراء الخفيف يظلل الجلد ويسمح بمرور الهواء."],
+["⚫ فراء كثيف أسود",0,"الأسود يمتص الحرارة والكثيف يحبسها."],
+["💧 جلد رطب لامع",0,"الرطوبة تتبخر بسرعة وتجفف الجسم."]]},
+{t:"السلوك",q:"متى تنشط؟",o:[
+["🌙 أنشط عند الغروب وأرتاح في الظل نهاراً",2,"تتجنب أشد ساعات الحر وتوفر الماء."],
+["🏃 أجري في الظهيرة",0,"الجسم يسخن ويفقد الماء بسرعة."],
+["🏊 أبحث عن بحر أسبح فيه",1,"فكرة جميلة لكن الماء بعيد، وقد لا تصل إليه."]]}
+];
+var app=document.getElementById("app"),i=0,picks=[],name="";
+function start(){
+ i=0;picks=[];
+ app.innerHTML='<h1>🐪 الناجون في الصحراء</h1><p class="muted">ابنِ حيواناً يقدر يعيش في صحراء السعودية. اختر جزءاً من جسمه في كل خطوة، ثم شاهد هل ينجو.</p><div class="card"><label for="n">اسم حيوانك</label><input id="n" placeholder="مثال: رملي" maxlength="20"><button class="btn" id="go">ابدأ البناء</button></div>';
+ document.getElementById("go").onclick=function(){name=document.getElementById("n").value.trim()||"حيواني";step()};
+}
+function step(){
+ var s=STEPS[i];
+ app.innerHTML='<p class="muted">الخطوة '+(i+1)+' من '+STEPS.length+' · '+name+'</p><div class="meter"><i style="width:'+(i/STEPS.length*100)+'%"></i></div><div class="card"><h1 style="font-size:24px">'+s.t+'</h1><p>'+s.q+'</p><div id="opts"></div></div>';
+ var box=document.getElementById("opts");
+ s.o.forEach(function(o,k){
+  var b=document.createElement("button");b.className="opt";b.textContent=o[0];
+  b.onclick=function(){picks.push(k);i++;i<STEPS.length?step():finish()};
+  box.appendChild(b);
+ });
+}
+function finish(){
+ var total=0,list="";
+ picks.forEach(function(k,j){
+  var o=STEPS[j].o[k],c=o[1]==2?"g":o[1]==1?"o":"b",w=o[1]==2?"اختيار ممتاز":o[1]==1?"اختيار متوسط":"اختيار ضعيف";
+  total+=o[1];
+  list+='<div class="pick"><span class="tag">'+STEPS[j].t+':</span> '+o[0]+'<br><span class="tag '+c+'">'+w+'</span> — '+o[2]+'</div>';
+ });
+ var pct=Math.round(total/(STEPS.length*2)*100),msg,em;
+ if(pct>=80){em="🏜️🎉";msg=name+" ينجو في الصحراء بإذن الله!"}
+ else if(pct>=50){em="🌤️";msg=name+" ينجو بصعوبة. غيّر بعض الأجزاء وجرّب مرة ثانية."}
+ else{em="🥵";msg=name+" لا يقدر يعيش هنا. حاول تفكر في الحر والرمل وقلة الماء."}
+ app.innerHTML='<div class="animal">'+em+'</div><h1 style="text-align:center;font-size:24px">'+msg+'</h1><p style="text-align:center" class="muted">نسبة البقاء: '+pct+'%</p><div class="meter"><i style="width:'+pct+'%"></i></div><div class="card">'+list+'</div><p style="text-align:center"><button class="btn" id="again">العب مرة ثانية</button></p>';
+ document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
